@@ -8,20 +8,26 @@ A redaction rule can remove a pattern while still leaving unknown personal data 
 
 The redaction engine masks configured text patterns. A batch report tracks changed records and totals. The audit runs its own email and telephone pattern inspection, merges covered character positions and emits category counts and coverage percentages, without including the match substrings in that audit.
 
+### Pattern coverage without match disclosure
+
+The audit accumulates match categories and covered character positions independently of the masked text returned by the primary redaction engine.
+
 ```mermaid
 flowchart TD
-    A["Synthetic text records"]
-    B["Apply pattern redaction"]
-    C["Count categories and coverage"]
-    D["Privacy review report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Synthetic text records"] --> B["Redact configured patterns"]
+    B --> C["Masked-text results"]
+    A --> D["Scan email and phone patterns"]
+    D --> E{"Matching spans found?"}
+    E -->|Yes| F["Count categories and union character positions"]
+    E -->|No| G["Zero covered characters"]
+    F --> H["Calculate coverage percentage"]
+    G --> H
+    H --> I{"More records?"}
+    I -->|Yes| D
+    I -->|No| J["Sum category totals"]
+    J --> K["Privacy audit"]
+    C --> K
 ```
-
-The two branches use the same input. `redaction_audit.py` contributes its own findings to the report assembled by `redaction_batch.py`, so the results can be inspected side by side.
 
 ## Getting started
 
