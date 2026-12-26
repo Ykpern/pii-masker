@@ -1,0 +1,32 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "records": [
+        {
+          "id": "a",
+          "text": "Contact demo@example.org and +90 555 123 4567"
+        },
+        {
+          "id": "b",
+          "text": "No match"
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "records": [
+        {
+          "id": "a",
+          "text": "Contact demo@example.org and +90 555 123 4567"
+        },
+        {
+          "id": "b",
+          "text": "No match"
+        }
+      ]
+    }
+  }
+]
